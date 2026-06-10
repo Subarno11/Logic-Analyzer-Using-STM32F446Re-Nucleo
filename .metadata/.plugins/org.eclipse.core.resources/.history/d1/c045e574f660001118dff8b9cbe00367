@@ -1,0 +1,143 @@
+/*
+ * LogicAnalyzer_main.c
+ *
+ *  Created on: 05-Jun-2026
+ *      Author: Subarno Pal
+ */
+#include "stm32f446xx.h"
+//extern void initialise_monitor_handles();
+
+/*
+ * Usefull Macros
+ */
+#define CHANNEL_PORT			GPIOC
+#define CHANNEL_PIN_CH0			GPIO_PIN_NO_0
+#define CHANNEL_PIN_CH1			GPIO_PIN_NO_1
+#define CHANNEL_PIN_CH2			GPIO_PIN_NO_2
+#define CHANNEL_PIN_CH3			GPIO_PIN_NO_3
+#define BUFFER_SIZE 			100
+
+uint8_t capture_buffer[BUFFER_SIZE];
+uint16_t sample_index = 0;
+
+USART_Handle_t usart2_handle;
+
+uint8_t CH0_data;
+uint8_t CH1_data;
+uint8_t CH2_data;
+uint8_t CH3_data;
+uint8_t final_data;
+/*
+ * GPIOs Used :
+ * PC0 -> Channel-0
+ * PC1 -> Channel-1
+ * PC2 -> Channel-2
+ * PC3 -> Channel-3
+ *
+ * PA2 -> USART2_TX to PC
+ * PA3 -> USART2_RX to PC
+ */
+
+void Channel_GPIO_Inits(void){
+	GPIO_Handle_t channel_handle;
+
+	channel_handle.pGPIOx = CHANNEL_PORT;
+	channel_handle.GPIO_PinConfig.GPIO_PinMode = GPIO_MODE_IN;
+	channel_handle.GPIO_PinConfig.GPIO_PinOPType = GPIO_OP_TYPE_PP;
+	channel_handle.GPIO_PinConfig.GPIO_PinPuPdControl = GPIO_PD;
+	channel_handle.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_FAST;
+
+	//For CH-0
+	channel_handle.GPIO_PinConfig.GPIO_PinNumber = CHANNEL_PIN_CH0;
+	GPIO_Init(&channel_handle);
+
+	//For CH-1
+	channel_handle.GPIO_PinConfig.GPIO_PinNumber = CHANNEL_PIN_CH1;
+	GPIO_Init(&channel_handle);
+
+	//For CH-2
+	channel_handle.GPIO_PinConfig.GPIO_PinNumber = CHANNEL_PIN_CH2;
+	GPIO_Init(&channel_handle);
+
+	//For CH-3
+	channel_handle.GPIO_PinConfig.GPIO_PinNumber = CHANNEL_PIN_CH3;
+	GPIO_Init(&channel_handle);
+}
+
+void USART2_GPIOInit(void){
+	GPIO_Handle_t usart_gpios;
+
+	usart_gpios.pGPIOx = GPIOA;
+
+	usart_gpios.GPIO_PinConfig.GPIO_PinMode = GPIO_MODE_ALTFN;
+	usart_gpios.GPIO_PinConfig.GPIO_PinOPType = GPIO_OP_TYPE_PP;
+	usart_gpios.GPIO_PinConfig.GPIO_PinPuPdControl = GPIO_PU;
+	usart_gpios.GPIO_PinConfig.GPIO_PinSpeed = GPIO_SPEED_FAST;
+	usart_gpios.GPIO_PinConfig.GPIO_PinAltFunMode = GPIO_PIN_ALTFN_7;
+
+	//Initializing PA2 -> USART2 Tx
+	usart_gpios.GPIO_PinConfig.GPIO_PinNumber = GPIO_PIN_NO_2;
+	GPIO_Init(&usart_gpios);
+
+	//Initializing PA3 -> USART2 Rx
+	usart_gpios.GPIO_PinConfig.GPIO_PinNumber = GPIO_PIN_NO_3;
+	GPIO_Init(&usart_gpios);
+}
+
+void USART2_Init(void){
+	usart2_handle.pUSARTx = USART2;
+	usart2_handle.USART_Config.USART_Baud = USART_STD_BAUD_115200;
+	usart2_handle.USART_Config.USART_HWFlowControl = USART_HW_FLOW_CTRL_NONE;
+	usart2_handle.USART_Config.USART_Mode = USART_MODE_ONLY_TX;
+	usart2_handle.USART_Config.USART_NoOfStopBits = USART_STOPBITS_1;
+	usart2_handle.USART_Config.USART_ParityControl = USART_PARITY_DISABLE;
+	usart2_handle.USART_Config.USART_WordLength = USART_WORDLEN_8BITS;
+
+	USART_Init(&usart2_handle);
+
+}
+
+void delay(){
+	for(uint32_t i =0; i< 50000; i++){
+		//Wait
+	}
+}
+int main(){
+
+	//initialise_monitor_handles();
+
+	//printf("Program is running\n");
+
+	Channel_GPIO_Inits();
+
+	USART2_GPIOInit();
+
+	USART2_Init();
+
+	USART_PeripheralControl(USART2, ENABLE);
+
+	uint8_t data_tx;
+
+	while(sample_index < BUFFER_SIZE){
+		CH0_data = (GPIO_ReadFromInputPin(CHANNEL_PORT, CHANNEL_PIN_CH0) & 0x01);
+		CH1_data = (GPIO_ReadFromInputPin(CHANNEL_PORT, CHANNEL_PIN_CH1) & 0x01);
+		CH2_data = (GPIO_ReadFromInputPin(CHANNEL_PORT, CHANNEL_PIN_CH2) & 0x01);
+		CH3_data = (GPIO_ReadFromInputPin(CHANNEL_PORT, CHANNEL_PIN_CH3) & 0x01);
+
+		final_data = (CH0_data) | (CH1_data << 1) | (CH2_data << 2) | (CH3_data << 3);
+
+
+		capture_buffer[sample_index] = final_data;
+
+		sample_index++;
+
+	}
+
+	for(int i = 0; i < BUFFER_SIZE; i++)
+	{
+	    uint8_t ascii = capture_buffer[i] + '0';
+	    USART_SendData(&usart2_handle, &ascii, 1);
+	}
+
+	return 0;
+}

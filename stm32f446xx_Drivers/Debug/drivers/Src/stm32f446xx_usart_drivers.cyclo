@@ -1,0 +1,15 @@
+../drivers/Src/stm32f446xx_usart_drivers.c:23:6:USART_PeriClockControl	12
+../drivers/Src/stm32f446xx_usart_drivers.c:66:6:USART_SetBaudRate	5
+../drivers/Src/stm32f446xx_usart_drivers.c:145:6:USART_Init	9
+../drivers/Src/stm32f446xx_usart_drivers.c:261:6:USART_DeInit	7
+../drivers/Src/stm32f446xx_usart_drivers.c:300:6:USART_SendData	6
+../drivers/Src/stm32f446xx_usart_drivers.c:360:6:USART_ReceiveData	6
+../drivers/Src/stm32f446xx_usart_drivers.c:436:9:USART_SendDataIT	2
+../drivers/Src/stm32f446xx_usart_drivers.c:475:9:USART_ReceiveDataIT	2
+../drivers/Src/stm32f446xx_usart_drivers.c:509:6:USART_PeripheralControl	2
+../drivers/Src/stm32f446xx_usart_drivers.c:532:9:USART_GetFlagStatus	2
+../drivers/Src/stm32f446xx_usart_drivers.c:552:6:USART_ClearFlag	9
+../drivers/Src/stm32f446xx_usart_drivers.c:579:6:USART_IRQInterruptConfig	12
+../drivers/Src/stm32f446xx_usart_drivers.c:613:6:USART_IRQPriorityConfig	1
+../drivers/Src/stm32f446xx_usart_drivers.c:638:6:USART_IRQHandling	31
+../drivers/Src/stm32f446xx_usart_drivers.c:946:13:USART_ApplicationEventCallback	1

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Delete resource &apos;stm32f446xx_Drivers/Src/Logic_analyzer_main.c&apos;" deleteContents="false" description="Delete resource &apos;stm32f446xx_Drivers/Src/Logic_analyzer_main.c&apos;" element1="/stm32f446xx_Drivers/Src/Logic_analyzer_main.c" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1780668223427"/>
+</session>

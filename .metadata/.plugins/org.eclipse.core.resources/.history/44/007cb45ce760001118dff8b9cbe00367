@@ -1,0 +1,14 @@
+/*
+ * GPIOs Used :
+ * PC0 -> Channel-0
+ * PC1 -> Channel-1
+ * PC2 -> Channel-2
+ * PC3 -> Channel-3
+ * 
+ */
+
+int main(){
+	
+	
+	return 0;
+}

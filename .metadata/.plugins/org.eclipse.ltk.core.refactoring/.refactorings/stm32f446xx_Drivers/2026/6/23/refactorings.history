@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;stm32f446xx_Drivers/Src/Logic_analyzer_main,c&apos; to &apos;Logic_analyzer_main.c&apos;" description="Rename resource &apos;Logic_analyzer_main,c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="Src/Logic_analyzer_main,c" name="Logic_analyzer_main.c" stamp="1780667853620" updateReferences="true"/>
+</session>
