@@ -1,8 +1,8 @@
-../Src/LogicAnalyzer_main.c:64:6:Channel_GPIO_Inits	1
-../Src/LogicAnalyzer_main.c:89:6:USART2_GPIOInit	1
-../Src/LogicAnalyzer_main.c:111:6:USART2_Init	1
-../Src/LogicAnalyzer_main.c:126:6:TIM2_Inits	1
-../Src/LogicAnalyzer_main.c:137:6:Reset_Capture	1
-../Src/LogicAnalyzer_main.c:149:5:main	3
-../Src/LogicAnalyzer_main.c:194:6:TIM2_IRQHandler	1
-../Src/LogicAnalyzer_main.c:201:6:TIM_ApplicationEventCallBack	8
+../Src/LogicAnalyzer_main.c:85:6:Channel_GPIO_Inits	1
+../Src/LogicAnalyzer_main.c:137:6:USART2_GPIOInit	1
+../Src/LogicAnalyzer_main.c:177:6:USART2_Init	1
+../Src/LogicAnalyzer_main.c:203:6:TIM2_Inits	1
+../Src/LogicAnalyzer_main.c:219:6:delay	2
+../Src/LogicAnalyzer_main.c:231:5:main	2
+../Src/LogicAnalyzer_main.c:319:6:TIM2_IRQHandler	1
+../Src/LogicAnalyzer_main.c:331:6:TIM_ApplicationEventCallBack	4

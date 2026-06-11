@@ -20,7 +20,7 @@ from PyQt5.QtGui import QPainter, QPen, QColor, QFont, QFontDatabase, QPainterPa
 
 # ── Constants ────────────────────────────────────────────────────────────────
 BUFFER_SIZE   = 5000
-SAMPLE_PERIOD = 0.125e-6  # 8 MHz Sampling Rate         
+SAMPLE_PERIOD = 0.5e-6  # 2 MHz Sampling Rate         
 START_BYTE    = 0xAA
 NUM_CHANNELS  = 4
 

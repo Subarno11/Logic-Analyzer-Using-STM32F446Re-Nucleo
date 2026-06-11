@@ -8,7 +8,7 @@ import pyqtgraph as pg
 BUFFER_SIZE = 5000
 FRAME_START = 0xAA
 # Locked at 0.5 µs to perfectly match your 2 MHz STM32 configuration
-SAMPLING_INTERVAL_SEC = 0.125e-6  # 8 MHz Sampling Rate 
+SAMPLING_INTERVAL_SEC = 0.5e-6  # 8 MHz Sampling Rate 
 
 class LogicAnalyzerGUI(QMainWindow):
     def __init__(self):

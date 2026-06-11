@@ -46,7 +46,7 @@
  * PA3 -> USART2_RX to PC
  */
 
-/* ── Buffers & State ─────────────────────────────────────────────────── */
+/************************Buffers & State******************************/
 volatile uint8_t  capture_buffer[BUFFER_SIZE];
 
 volatile uint16_t circ_index      = 0;
@@ -55,12 +55,12 @@ volatile uint16_t post_trig_count = 0;
 volatile uint8_t  capture_done    = 0;
 volatile uint8_t  prev_trig_bit   = 0;
 
-/* ── Peripheral Handles ──────────────────────────────────────────────── */
+/*****************Peripheral Handles ********************/
 USART_Handle_t usart2_handle;
 TIM_Handle_t   tim2_handle;
 
 
-/* ── GPIO Init: Analog Input Channels ───────────────────────────────── */
+/*****************GPIO Init: Analog Input Channels**********************/
 void Channel_GPIO_Inits(void)
 {
     GPIO_Handle_t channel_handle;
@@ -127,13 +127,13 @@ void TIM2_Inits(void)
 {
     tim2_handle.pTIMx                    = TIM2;
     tim2_handle.TIM_Config.TIM_AutoReload = 7;
-    tim2_handle.TIM_Config.TIM_Prescaler  = 0;  // 4 µs interval @ system clock
+    tim2_handle.TIM_Config.TIM_Prescaler  = 0;  //2MHZ Sampling Frequency
 
     TIM_Init(&tim2_handle);
 }
 
 
-/* ── Helper: reset all capture state ────────────────────────────────── */
+/*********************Helper: reset all capture state****************/
 void Reset_Capture(void)
 {
     triggered       = 0;
@@ -145,7 +145,6 @@ void Reset_Capture(void)
 }
 
 
-/* ── Main ────────────────────────────────────────────────────────────── */
 int main(void)
 {
     Channel_GPIO_Inits();
@@ -210,7 +209,7 @@ void TIM_ApplicationEventCallBack(TIM_Handle_t *pTIMHandle, uint8_t AppEv)
 
         if(!triggered)
         {
-            // ── Pre-trigger: fill circular buffer continuously ──
+            //  Pre-trigger: fill circular buffer continuously ──
             capture_buffer[circ_index % BUFFER_SIZE] = sample;
             circ_index++;
 
@@ -230,6 +229,7 @@ void TIM_ApplicationEventCallBack(TIM_Handle_t *pTIMHandle, uint8_t AppEv)
                 }
             }
         }
+
         else
         {
             // ── Post-trigger: fill remaining samples ──
