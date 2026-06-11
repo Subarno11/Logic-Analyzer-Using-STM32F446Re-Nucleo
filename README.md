@@ -37,4 +37,8 @@ A timer-driven sampling engine periodically captures GPIO states and streams the
 * PyQtGraph
 * PySerial
 
+## Future Improvements
+* Making it more reliable by using DMA and increasing the clock speed for precise Sampling
+* Including more protocols SPI , CAN... 
+<br>
 
